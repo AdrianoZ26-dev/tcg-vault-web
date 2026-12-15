@@ -1,0 +1,59 @@
+@use 'tokens' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: $paper;
+  color: $ink;
+  font: 500 1rem/1.5 $text-font;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: $title-font;
+  font-weight: 400;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.125rem, 5vw, 3.75rem);
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  // Dos anillos: uno se ve sobre fondos claros y el otro sobre oscuros
+  outline: 3px solid $ink;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+.muted {
+  color: $muted;
+}

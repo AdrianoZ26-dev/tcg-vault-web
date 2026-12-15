@@ -1,0 +1,86 @@
+@use 'tokens' as *;
+
+.import-head {
+  padding-block: 26px 34px;
+
+  p {
+    margin: 14px 0 0;
+    font-size: 1.125rem;
+  }
+}
+
+.imported {
+  margin-bottom: 40px;
+
+  ul {
+    margin-top: 12px;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    padding-block: 12px;
+    border-bottom: 2px solid $paper-dark;
+  }
+
+  a {
+    flex: 1 1 200px;
+    font-weight: 700;
+  }
+}
+
+.form.import-filters,
+.form.card-filters {
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  margin-bottom: 24px;
+}
+
+.form.card-filters {
+  margin-top: 16px;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 20px;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    border-radius: 8px;
+    background: $paper-dark;
+  }
+
+  h3 {
+    margin: 14px 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 2px 0 14px;
+  }
+
+  .button {
+    margin-top: auto;
+  }
+
+  &__logo {
+    display: grid;
+    place-items: center;
+    height: 110px;
+    padding: 12px;
+    border-radius: 4px;
+    background: $binder;
+    color: #fff;
+    font: 400 1.25rem/1 $title-font;
+
+    img {
+      max-width: 100%;
+      max-height: 86px;
+    }
+  }
+}

@@ -1,0 +1,179 @@
+@use 'tokens' as *;
+
+// Mazo deslizable de Swiper
+.deck {
+  flex: 1 1 380px;
+  min-width: 0;
+  overflow: hidden;
+  padding-block: 20px 4px;
+
+  .swiper {
+    width: min(250px, 62%);
+    overflow: visible;
+  }
+
+  .swiper-slide {
+    border-radius: 12px;
+  }
+
+  &__caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 26px;
+    text-align: center;
+
+    p {
+      flex: 0 1 220px;
+      min-width: 0;
+      margin: 0;
+    }
+
+    strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &__arrow {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 6px;
+    background: $ink;
+    color: #fff;
+    font: 700 1.25rem/1 $text-font;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+}
+
+.map-help {
+  max-width: 60ch;
+  margin: 8px 0 24px;
+}
+
+.maps {
+  display: grid;
+  gap: 26px;
+
+  &__text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 12px;
+    margin-bottom: 8px;
+
+    a {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+  }
+}
+
+// Una casilla con forma de carta por cada número de la expansión
+.collection-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 12px;
+  border-radius: 6px;
+  background: $binder;
+
+  span {
+    width: 10px;
+    height: 14px;
+    border-radius: 1.5px;
+    background: $binder-light;
+  }
+
+  .is-wanted {
+    background: none;
+    box-shadow: inset 0 0 0 1.5px #fff;
+  }
+
+  @each $rarity, $color in $rarity-colors {
+    .is-#{$rarity} {
+      background: $color;
+    }
+  }
+}
+
+.summary {
+  margin-top: 14px;
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0 16px;
+    padding-block: 14px;
+    border-bottom: 2px solid $ink;
+  }
+
+  &__number {
+    grid-row: span 2;
+    font: 400 2.5rem/1 $title-font;
+  }
+}
+
+.rarity-title {
+  margin-top: 36px;
+}
+
+// Una sola serie: todas las barras del mismo color, y el nombre y el número al lado
+.rarity-chart {
+  margin-top: 14px;
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.5rem 1fr 3rem;
+    align-items: center;
+    gap: 12px;
+    min-height: 36px;
+  }
+
+  strong {
+    text-align: right;
+  }
+
+  &__track {
+    border-left: 1px solid $line;
+  }
+
+  &__bar {
+    display: block;
+    height: 16px;
+    border-radius: 0 4px 4px 0;
+    background: $ink;
+  }
+
+  &__tip {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    z-index: 1;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: $ink;
+    color: #fff;
+    font-size: 0.875rem;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  li:hover &__tip,
+  li:focus-visible &__tip {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,44 @@
+@use 'tokens' as *;
+
+// Canvas fijo detrás de toda la página de la expansión
+.game-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: $binder;
+  pointer-events: none;
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// El texto lleva su propio fondo para que se lea encima de la animación
+.game-page {
+  .band {
+    background: none;
+    color: #fff;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .detail-head {
+    padding-block: 36px 0;
+  }
+
+  .detail-head__text {
+    padding: 22px 28px;
+    border-radius: 8px;
+    background: color-mix(in srgb, $binder 88%, transparent);
+  }
+
+  .album__head {
+    padding: 16px 24px;
+    border-radius: 8px;
+    background: $paper;
+  }
+}

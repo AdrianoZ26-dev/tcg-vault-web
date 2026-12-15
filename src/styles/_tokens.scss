@@ -1,0 +1,39 @@
+// Color del sobre: cambia con el tapete del usuario (ver _themes.scss)
+$field: var(--field);
+$field-deep: var(--field-deep);
+$on-field: var(--on-field);
+
+// Fijos: hoja de archivador negra, papel blanco y tinta
+$binder: #17171b;
+$binder-light: #34343c;
+$paper: #fff;
+$paper-dark: #efeff2;
+$ink: #17171b;
+$muted: #5a5a65;
+$line: #7d7d88;
+
+$title-font: 'Dela Gothic One', Impact, sans-serif;
+$text-font: 'Archivo Variable', system-ui, sans-serif;
+
+// Solo para las cartas secretas
+$foil: linear-gradient(125deg, #ffb9d0, #fff0a0 26%, #9feeda 50%, #b3ccff 74%, #ffb9d0);
+
+// Dientes del borde de un sobre. Se usan como máscara
+$teeth-down: conic-gradient(from -45deg at bottom, #000 90deg, transparent 0);
+$teeth-up: conic-gradient(from 135deg at top, #000 90deg, transparent 0);
+
+// Recorta un elemento con los dientes arriba y abajo. $size es el alto de cada diente
+@mixin pack-edges($size) {
+  mask:
+    $teeth-up top / ($size * 2) $size repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - #{$size * 2 - 1px}) no-repeat,
+    $teeth-down bottom / ($size * 2) $size repeat-x;
+}
+
+$rarity-colors: (
+  'common': #c9c9d1,
+  'uncommon': #3fb56b,
+  'rare': #3d8bff,
+  'ultra_rare': #ff7a1a,
+  'secret_rare': $foil,
+);

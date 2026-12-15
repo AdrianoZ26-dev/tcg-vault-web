@@ -1,0 +1,191 @@
+@use 'tokens' as *;
+
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.page {
+  padding-block: 48px;
+}
+
+.band,
+.header {
+  position: relative;
+  background: $field;
+  color: $on-field;
+
+  // Borde dentado, como el de un sobre de cartas
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 10px;
+    margin-top: -1px;
+    background: $field;
+    mask: $teeth-down top center / 20px 10px repeat-x;
+    pointer-events: none;
+  }
+}
+
+.header {
+  z-index: 1;
+}
+
+.felt {
+  background: $binder;
+  color: #fff;
+}
+
+.felt {
+  min-height: calc(100vh - 84px);
+  padding-block: 18px 48px;
+}
+
+.band__title {
+  padding-block: 18px 34px;
+}
+
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-block: 20px 12px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 1.625rem/1 $title-font;
+  text-decoration: none;
+
+  // "TCG" va dentro de un sobre
+  &__pack {
+    padding: 13px 10px 14px;
+    background: $ink;
+    color: var(--pack-text);
+    font-size: 1.0625rem;
+    transform: rotate(-7deg);
+
+    @include pack-edges(4px);
+  }
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: none;
+
+    // NavLink añade la clase active en la ruta actual
+    &.active {
+      box-shadow: inset 0 -4px 0 currentColor;
+    }
+  }
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px 56px;
+
+  &__main {
+    flex: 999 1 520px;
+    min-width: 0;
+  }
+
+  &__side {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+}
+
+.panel {
+  padding: 28px;
+  border-radius: 8px;
+  background: $paper-dark;
+  color: $ink;
+}
+
+.state {
+  padding-block: 48px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px 56px;
+  padding-block: 28px 60px;
+
+  &__text {
+    flex: 1 1 340px;
+
+    p {
+      max-width: 40ch;
+      margin: 20px 0 28px;
+      font-size: 1.125rem;
+    }
+  }
+}
+
+.expansions {
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    padding-block: 16px;
+    border-bottom: 2px solid $paper-dark;
+
+    &:first-child {
+      padding-top: 0;
+    }
+  }
+
+  &__text {
+    flex: 1 1 200px;
+
+    h2 {
+      font-size: 1.25rem;
+    }
+
+    p {
+      margin: 8px 0 0;
+    }
+  }
+}
+
+.detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 36px;
+  padding-block: 18px 36px;
+
+  p {
+    margin: 10px 0 0;
+    font-size: 1.125rem;
+  }
+}
+
+.cards-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 18px 24px;
+}

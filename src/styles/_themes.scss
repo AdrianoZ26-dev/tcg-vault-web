@@ -1,0 +1,37 @@
+// Un bloque por tapete, con los colores de los tipos de energía.
+// data-mat lo pone AuthProvider en <html> con el perfil del usuario
+:root,
+[data-mat='YELLOW'] {
+  --field: #ffd21a;
+  --field-deep: #f2b900;
+  --on-field: #17171b;
+  --pack-text: #ffd21a;
+}
+
+[data-mat='WINE'] {
+  --field: #d9261c;
+  --field-deep: #b51b12;
+  --on-field: #fff;
+  --pack-text: #fff;
+}
+
+[data-mat='BLUE'] {
+  --field: #1567d3;
+  --field-deep: #0f50a8;
+  --on-field: #fff;
+  --pack-text: #fff;
+}
+
+[data-mat='GREEN'] {
+  --field: #13803f;
+  --field-deep: #0d6330;
+  --on-field: #fff;
+  --pack-text: #fff;
+}
+
+[data-mat='PURPLE'] {
+  --field: #7a3cc2;
+  --field-deep: #5f2c9b;
+  --on-field: #fff;
+  --pack-text: #fff;
+}

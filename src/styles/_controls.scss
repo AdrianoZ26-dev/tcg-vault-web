@@ -1,0 +1,156 @@
+@use 'tokens' as *;
+
+.actions,
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: $ink;
+  color: #fff;
+  font: 700 1rem $text-font;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: $binder-light;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  &--dark {
+    background: $field;
+    color: $on-field;
+
+    &:hover {
+      background: $field-deep;
+    }
+  }
+
+  &--outline,
+  &--ghost {
+    border-color: currentColor;
+    background: transparent;
+    color: inherit;
+
+    &:hover {
+      background: color-mix(in srgb, currentColor 12%, transparent);
+    }
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: $binder-light;
+  color: #fff;
+  font: 600 0.9375rem $text-font;
+  cursor: pointer;
+
+  .chips--light & {
+    background: #fff;
+    color: $ink;
+  }
+
+  &[aria-pressed='true'],
+  .chips--light &[aria-pressed='true'] {
+    background: $field;
+    color: $on-field;
+  }
+
+  // Sin sesión no se puede cambiar: que se note que está bloqueado
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+
+  label {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    min-width: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  input:not([type='checkbox']),
+  select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 2px solid $line;
+    border-radius: 8px;
+    background: #fff;
+    color: $ink;
+    font: 500 1rem $text-font;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .form__check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+
+    input {
+      width: 22px;
+      height: 22px;
+      accent-color: $ink;
+    }
+  }
+
+  &__error {
+    color: #8a1c0c;
+  }
+}
+
+.alert {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #ffe0d8;
+  color: #8a1c0c;
+  font-weight: 600;
+}
+
+// Encima del negro, el botón principal lleva el color del sobre
+.cards-head .button {
+  background: $field;
+  color: $on-field;
+
+  &:hover {
+    background: $field-deep;
+  }
+}
